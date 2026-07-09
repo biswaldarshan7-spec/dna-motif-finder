@@ -6,9 +6,24 @@ def read_file(file_name):
     except FileNotFoundError:
         return None
 
+def validate_dna(dna):
+    dna = dna.upper()
+    dna = dna.replace(" ","")
+    for letter in dna:
+            if letter not in "ATGC":
+                 return False, letter
+    return True, dna
 
 file_name = input("Enter the file name: ")
 if not file_name:
     print("Input can't be empty.\nPlease enter a file name.")
 else:
     dna = read_file(file_name)
+    if dna is None:
+        print("File not found.\nPlease enter a valid file name.")
+    else:
+        valid_dna,result_dna = validate_dna(dna)
+        if not valid_dna:
+            print(f"The DNA sequence is not valid. Found {result_dna}.\nOnly letters A,T,G,C are allowed.")
+        else:
+            cleaned_dna = result_dna
