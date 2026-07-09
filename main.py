@@ -49,5 +49,26 @@ else:
                         print("motif length is greater than the DNA length.\nPlease enter a smaller motif.")
                     else:
                         positions = find_motif(cleaned_dna,cleaned_motif)
-                        if len(positions) == 0:
+                        match_count = len(positions)
+
+                        # printing output
+                        print("======================================")
+                        print("          DNA Motif Finder")
+                        print("======================================")
+                        print()
+                        print(f"DNA Length    : {dna_length}")
+                        print(f"Motif         : {cleaned_motif}")
+                        print()
+                        print(f"Matches Found : {match_count}")
+                        print()
+                        if match_count == 0:
                             print("No occurrences of motif were found.")
+                            print()
+                            print("==================================")
+                        else:
+                            print("Positions")
+                            print("---------")
+                            for possition in positions:
+                                print(possition)
+                            print()
+                            print("======================================")
