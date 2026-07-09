@@ -14,6 +14,13 @@ def validate_dna(dna):
                  return False, letter
     return True, dna
 
+def find_motif(dna,motif):
+    positions = []
+    for i in range(len(dna)-len(motif)+1):
+        if dna[i:i+len(motif)] == motif:
+            positions.append(i)
+    return positions
+
 file_name = input("Enter the file name: ")
 if not file_name:
     print("Input can't be empty.\nPlease enter a file name.")
@@ -40,3 +47,7 @@ else:
                     motif_length = len(cleaned_motif)
                     if motif_length > dna_length:
                         print("motif length is greater than the DNA length.\nPlease enter a smaller motif.")
+                    else:
+                        positions = find_motif(cleaned_dna,cleaned_motif)
+                        if len(positions) == 0:
+                            print("No occurrences of motif were found.")
