@@ -16,7 +16,7 @@ def validate_dna(dna):
 
 def find_motif(dna,motif):
     positions = []
-    for i in range(len(dna)-len(motif)+1):
+    for i in range(len(dna) - len(motif) + 1):
         if dna[i:i+len(motif)] == motif:
             positions.append(i)
     return positions
@@ -34,6 +34,7 @@ else:
             print(f"The DNA sequence is not valid. Found {result_dna}.\nOnly letters A,T,G,C are allowed.")
         else:
             cleaned_dna = result_dna
+            dna_length = len(cleaned_dna)
             motif = input("Enter motif: ")
             if not motif:
                 print("Input can't be empty.\nPlease enter a motif.")
@@ -43,7 +44,6 @@ else:
                     print(f"The motif is not valid. Found {result_motif}.\nOnly letters A,T,G,C are allowed.")
                 else:
                     cleaned_motif = result_motif
-                    dna_length = len(cleaned_dna)
                     motif_length = len(cleaned_motif)
                     if motif_length > dna_length:
                         print("motif length is greater than the DNA length.\nPlease enter a smaller motif.")
@@ -66,9 +66,9 @@ else:
                             print()
                             print("==================================")
                         else:
-                            print("Positions")
-                            print("---------")
-                            for possition in positions:
-                                print(possition)
+                            print("Positions (1-based)")
+                            print("-------------------")
+                            for position in positions:
+                                print(position+1)
                             print()
                             print("======================================")
