@@ -27,3 +27,16 @@ else:
             print(f"The DNA sequence is not valid. Found {result_dna}.\nOnly letters A,T,G,C are allowed.")
         else:
             cleaned_dna = result_dna
+            motif = input("Enter motif: ")
+            if not motif:
+                print("Input can't be empty.\nPlease enter a motif.")
+            else:
+                valid_motif,result_motif = validate_dna(motif)
+                if not valid_motif:
+                    print(f"The motif is not valid. Found {result_motif}.\nOnly letters A,T,G,C are allowed.")
+                else:
+                    cleaned_motif = result_motif
+                    dna_length = len(cleaned_dna)
+                    motif_length = len(cleaned_motif)
+                    if motif_length > dna_length:
+                        print("motif length is greater than the DNA length.\nPlease enter a smaller motif.")
